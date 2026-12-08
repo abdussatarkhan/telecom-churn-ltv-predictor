@@ -238,7 +238,7 @@ def generate_synthetic_telecom_data(
     # 2. Customer Master Profiles
     customer_ids = [f"IT_TEL_{i:06d}" for i in range(1, num_subscribers + 1)]
     contract_types = np.random.choice(["Month-to-month", "One year", "Two year"], size=num_subscribers, p=[0.55, 0.25, 0.20])
-    tenures = np.random.exponential(scale=24, size=num_subscribers).clip(1, 72).astype(int)
+    tenures = np.clip(np.random.exponential(scale=24, size=num_subscribers), 1, 72).astype(int)
     device_types = np.random.choice(["5G Flagship", "4G Smartphone", "Basic VoLTE", "IoT/M2M"], size=num_subscribers, p=[0.35, 0.50, 0.12, 0.03])
     primary_squares = np.random.choice(grid_cells, size=num_subscribers)
     
@@ -265,7 +265,7 @@ def generate_synthetic_telecom_data(
             wr = np.random.beta(3, 5)
             ir = np.random.beta(1.5, 8.0)
             base_arpu = 38.5 + (d / 80.0)
-            rec = int(np.random.exponential(2).clip(0, 15))
+            rec = int(np.clip(np.random.exponential(2), 0, 15))
             freq = int(min(tenure, np.random.poisson(11) + 1))
         elif seg == "Voice_Centric":
             c = np.random.gamma(12, 1.8)
@@ -275,7 +275,7 @@ def generate_synthetic_telecom_data(
             wr = np.random.beta(2, 6)
             ir = np.random.beta(2.5, 6.0)
             base_arpu = 29.0 + (c * 0.8)
-            rec = int(np.random.exponential(3).clip(0, 20))
+            rec = int(np.clip(np.random.exponential(3), 0, 20))
             freq = int(min(tenure, np.random.poisson(10) + 1))
         elif seg == "Balanced_Standard":
             c = np.random.gamma(5, 1.2)
@@ -285,7 +285,7 @@ def generate_synthetic_telecom_data(
             wr = np.random.beta(3, 4)
             ir = np.random.beta(1.0, 10.0)
             base_arpu = 22.0 + (d / 120.0)
-            rec = int(np.random.exponential(5).clip(0, 30))
+            rec = int(np.clip(np.random.exponential(5), 0, 30))
             freq = int(min(tenure, np.random.poisson(8) + 1))
         else: # Dormant_Light
             c = np.random.gamma(1, 0.8)
@@ -295,7 +295,7 @@ def generate_synthetic_telecom_data(
             wr = np.random.beta(4, 3)
             ir = np.random.beta(0.5, 15.0)
             base_arpu = 9.50 + np.random.uniform(0, 4)
-            rec = int(np.random.exponential(18).clip(0, 75))
+            rec = int(np.clip(np.random.exponential(18), 0, 75))
             freq = int(min(tenure, np.random.poisson(3) + 1))
             
         avg_calls.append(round(c, 2))
